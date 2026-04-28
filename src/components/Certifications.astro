@@ -1,0 +1,190 @@
+---
+import { certifications } from '../data/portfolio';
+---
+
+<section id="certifications" class="py-24 relative overflow-hidden bg-bg-main border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    
+    <div class="mb-4 fade-in-up">
+      <span class="text-xs font-bold text-text-muted tracking-[0.2em] uppercase">CERTIFICATES</span>
+    </div>
+    
+    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 fade-in-up animate-stagger-1 text-balance text-white">
+      Verified learning, achievements, and<br class="hidden md:block"/>
+      <span class="text-accent">continuous growth.</span>
+    </h2>
+    
+    <p class="text-text-muted max-w-2xl mx-auto mb-16 fade-in-up animate-stagger-2 text-balance leading-relaxed">
+      A curated collection of certifications, workshops, and learning milestones across backend development, cloud infrastructure, and emerging technologies.
+    </p>
+
+    <!-- Carousel Container -->
+    <div class="relative w-full h-[300px] sm:h-[400px] md:h-[500px] flex items-center justify-center [perspective:1200px] fade-in-up animate-stagger-3 group">
+      
+      <!-- Previous Button -->
+      <button id="cert-prev" class="absolute left-0 z-50 w-12 h-12 rounded-full bg-bg-card border border-white/10 flex items-center justify-center text-text-muted hover:text-white hover:border-white/30 transition-all opacity-0 group-hover:opacity-100 disabled:opacity-0" aria-label="Previous Certification">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+      
+      <!-- Track -->
+      <div id="cert-track" class="relative w-full max-w-3xl h-full flex items-center justify-center [transform-style:preserve-3d]">
+        {certifications.map((cert, index) => (
+          <div 
+            class="cert-item absolute w-[260px] sm:w-[400px] md:w-[600px] transition-all duration-700 ease-in-out origin-center rounded-xl overflow-hidden border border-white/10 shadow-2xl cursor-pointer"
+            data-index={index}
+          >
+            <!-- Overlay for inactive slides -->
+            <div class="cert-overlay absolute inset-0 bg-bg-main/60 transition-opacity duration-700 pointer-events-none"></div>
+            
+            <img 
+              src={cert.image} 
+              alt={cert.title} 
+              class="w-full h-auto object-cover rounded-xl"
+              loading="lazy"
+            />
+            
+            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
+               <h3 class="text-white font-semibold text-sm sm:text-base">{cert.title}</h3>
+               <p class="text-text-muted text-xs">{cert.issuer} &bull; {cert.date}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Next Button -->
+      <button id="cert-next" class="absolute right-0 z-50 w-12 h-12 rounded-full bg-bg-card border border-white/10 flex items-center justify-center text-text-muted hover:text-white hover:border-white/30 transition-all opacity-0 group-hover:opacity-100 disabled:opacity-0" aria-label="Next Certification">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+
+    </div>
+    
+    <!-- Dots -->
+    <div class="flex justify-center gap-2 mt-8 fade-in-up animate-stagger-4" id="cert-dots">
+      {certifications.map((_, index) => (
+        <button 
+          class="cert-dot w-2 h-2 rounded-full transition-all duration-300 bg-white/20 hover:bg-white/50" 
+          data-index={index}
+          aria-label={`Go to slide ${index + 1}`}
+        ></button>
+      ))}
+    </div>
+    
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('.cert-item');
+    const dots = document.querySelectorAll('.cert-dot');
+    const prevBtn = document.getElementById('cert-prev');
+    const nextBtn = document.getElementById('cert-next');
+    
+    let currentIndex = Math.floor(items.length / 2); // Start in middle
+
+    function updateCarousel() {
+      const length = items.length;
+      
+      items.forEach((item, index) => {
+        const diff = index - currentIndex;
+        
+        let zIndex = 0;
+        let scale = 1;
+        let translateX = 0;
+        let opacity = 1;
+        let overlayOpacity = 0;
+
+        if (diff === 0) {
+          // Center (Active)
+          zIndex = 50;
+          scale = 1;
+          translateX = 0;
+          overlayOpacity = 0;
+          item.classList.add('border-accent');
+          item.classList.remove('border-white/10');
+        } else if (diff === -1 || diff === length - 1 && currentIndex === 0) {
+          // Left 1
+          zIndex = 40;
+          scale = 0.8;
+          translateX = -40;
+          overlayOpacity = 0.5;
+          item.classList.remove('border-accent');
+          item.classList.add('border-white/10');
+        } else if (diff === 1 || diff === -length + 1 && currentIndex === length - 1) {
+          // Right 1
+          zIndex = 40;
+          scale = 0.8;
+          translateX = 40;
+          overlayOpacity = 0.5;
+          item.classList.remove('border-accent');
+          item.classList.add('border-white/10');
+        } else if (diff < 0) {
+          // Far Left
+          zIndex = 30;
+          scale = 0.6;
+          translateX = -70;
+          overlayOpacity = 0.8;
+          item.classList.remove('border-accent');
+          item.classList.add('border-white/10');
+        } else {
+          // Far Right
+          zIndex = 30;
+          scale = 0.6;
+          translateX = 70;
+          overlayOpacity = 0.8;
+          item.classList.remove('border-accent');
+          item.classList.add('border-white/10');
+        }
+
+        requestAnimationFrame(() => {
+          (item as HTMLElement).style.zIndex = zIndex.toString();
+          (item as HTMLElement).style.transform = `translateX(${translateX}%) scale(${scale})`;
+          const overlay = item.querySelector('.cert-overlay');
+          if (overlay) (overlay as HTMLElement).style.opacity = overlayOpacity.toString();
+        });
+      });
+
+      // Update dots
+      dots.forEach((dot, index) => {
+        if(index === currentIndex) {
+          dot.classList.remove('bg-white/20', 'w-2');
+          dot.classList.add('bg-accent', 'w-6');
+        } else {
+          dot.classList.add('bg-white/20', 'w-2');
+          dot.classList.remove('bg-accent', 'w-6');
+        }
+      });
+    }
+
+    if (items.length > 0) {
+      updateCarousel();
+      
+      prevBtn?.addEventListener('click', () => {
+        currentIndex = (currentIndex > 0) ? currentIndex - 1 : items.length - 1;
+        updateCarousel();
+      });
+      
+      nextBtn?.addEventListener('click', () => {
+        currentIndex = (currentIndex < items.length - 1) ? currentIndex + 1 : 0;
+        updateCarousel();
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const index = parseInt((e.target as HTMLElement).getAttribute('data-index') || '0');
+          currentIndex = index;
+          updateCarousel();
+        });
+      });
+
+      items.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const index = parseInt((e.currentTarget as HTMLElement).getAttribute('data-index') || '0');
+            if (index !== currentIndex) {
+              currentIndex = index;
+              updateCarousel();
+            }
+        });
+      });
+    }
+  });
+</script>

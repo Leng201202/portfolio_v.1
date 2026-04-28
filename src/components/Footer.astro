@@ -1,0 +1,14 @@
+---
+import { personalInfo } from '../data/portfolio';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="py-8 border-t border-white/5 bg-bg-main text-center">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="text-text-muted text-sm font-medium">
+      &copy; 2026 {personalInfo.name}. All rights reserved.
+    </p>
+    
+  </div>
+</footer>
