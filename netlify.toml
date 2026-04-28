@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Handling redirects for Single Page Application behavior (if needed in future)
+# or simply ensuring the root is served correctly.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
