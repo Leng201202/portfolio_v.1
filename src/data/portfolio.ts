@@ -89,4 +89,11 @@ export const education = [
   }
 ];
 
-export const certifications = [];
+export const certifications = [
+  {
+    title: "Frontier Tech Leaders Programme: Myanmar Machine Learning Bootcamp",
+    issuer: "UNDP / UN Technology Bank / SDG AI Lab",
+    date: "2025",
+    image: "/certificates/certificate-ML.png"
+  }
+];
