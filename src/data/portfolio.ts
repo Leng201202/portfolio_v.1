@@ -29,7 +29,7 @@ export const projects = [
     title: "Chatky",
     description: "A real-time chat website built as a personal project, using React and Express.js with Socket.io for instant messaging.",
     techStack: ["React", "Express.js", "Socket.io"],
-    githubUrl: "", // Add GitHub link if available
+    githubUrl: "https://github.com/Leng201202/Chat.git", // Add GitHub link if available
     demoUrl: "https://chatky.onrender.com/",
     category: "Full Stack",
   },
@@ -37,17 +37,17 @@ export const projects = [
     title: "Fortune Tarot App",
     description: "A mobile app project for tarot readings, built with React Native and Firebase.",
     techStack: ["React Native", "Firebase"],
-    githubUrl: "", // Add GitHub link if available
+    githubUrl: "https://github.com/Napus-BackendDev/fortune-Mobile.git", // Add GitHub link if available
     demoUrl: "https://shorturl.at/m514t",
     category: "Mobile App",
   },
   {
-    title: "Bike Rental System",
-    description: "A university bike rental system allowing users to rent bikes by hour or distance. Built with React for the frontend and Java Spring Boot for the backend, providing RESTful APIs for rental management. Deployed as a full-stack project.",
-    techStack: ["React", "Java", "Spring Boot"],
-    githubUrl: "", // Add GitHub link if available
-    demoUrl: "https://bike-rental-system-w6z6.onrender.com/",
-    category: "Full Stack",
+    title: "PLSP Backend API",
+    description: "Backend API for the PLSP (Perceptual Learning Style Preference Questionnaire) system — a NestJS application that manages questionnaires, anonymous guest submissions, result calculation, reporting exports, and audit logging.",
+    techStack: ["TypeScript", "Nest JS"],
+    githubUrl: "https://github.com/Leng201202/plsp-backend-project.git", // Add GitHub link if available
+    demoUrl: "http://localhost:8080/api-doc",
+    category: "Backend",
   }
   ,
   {
@@ -75,8 +75,14 @@ export const experience = [
   {
     role: "Partime Backend Developer",
     company: "IT Department, Mae Fha Luang University",
-    duration: "Aug 2025 - Present",
-    description: "Developed backend services using Node JS to support a E-Questioniare web application. Built and integrated RESTful APIs to enable secure and efficient communication services."
+    duration: "Aug 2025 - May 2026",
+    description: "Developed and maintained backend services for an E-Questionnaire web application using Node.js. Designed and integrated RESTful APIs, implemented database operations, and collaborated with the development team to deliver secure and reliable features for academic and administrative users."
+  },
+  {
+    role: "Partime Backend Developer",
+    company: "MLii Department, Mae Fha Luang University",
+    duration: "May 2026 - June 2026",
+    description: "Developed backend services for the Perceptual Learning Style Preference Questionnaire (PLSP) system using NestJS and TypeScript. Built RESTful APIs, implemented questionnaire management, anonymous guest submissions, result processing, reporting features, and audit logging while ensuring scalability and maintainability."
   }
 ];
 
@@ -95,5 +101,11 @@ export const certifications = [
     issuer: "UNDP / UN Technology Bank / SDG AI Lab",
     date: "2025",
     image: "/certificates/certificate-ML.png"
+  },
+  {
+    title: "AWS Cloud Practitioner Essentials",
+    issuer: "Coursera",
+    date: "2026",
+    image: "/certificates/certificate-aws.png"
   }
 ];
