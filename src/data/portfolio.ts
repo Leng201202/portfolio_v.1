@@ -58,6 +58,15 @@ export const projects = [
     demoUrl: "",
     category: "Backend",
     duration: "Oct 2025 - Present"
+  },
+  {
+    title: "LocalMart POS (Offline Web POS)-Current development",
+    description: "An offline-first Point of Sale system designed for local retail stores, built with Spring Boot and Thymeleaf. Developed core features including product and inventory management, batch stock-in via Excel, barcode-based sales, customer management, loyalty points, discounts, payment processing, receipts, sales tracking, and role-based access for administrators and cashiers.",
+    techStack: ["Java", "Spring Boot", "Spring Security","Thymeleaf","SQLite","JPA","Bootstrap","Apache POI"],
+    githubUrl: "https://github.com/Leng201202/POS-LocalMarts",
+    demoUrl: "",
+    category: "FullStack",
+    duration: "2026 - Present"
   }
   ,
   {
