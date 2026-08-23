@@ -5,7 +5,7 @@ export const personalInfo = {
   email: "saishanghlang@gmail.com",
   github: "https://github.com/Leng201202",
   linkedin: "https://www.linkedin.com/in/sai-shang-hlang-2b37512a1/", // Add your LinkedIn URL if available
-  resumeUrl: "https://www.canva.com/design/DAGyXh9F2iM/gYZ5T3FC9pOeUT-_BhqZoA/view?utm_content=DAGyXh9F2iM&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h25016b0f67"
+  resumeUrl: "https://docs.google.com/document/d/1CMtzxW1Y8XVyMJKCvIj48RWiv2TM68q2/edit?usp=sharing&ouid=106844993183011318467&rtpof=true&sd=true"
 };
 
 export const aboutMe = {
